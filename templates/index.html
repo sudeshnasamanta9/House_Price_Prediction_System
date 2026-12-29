@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>House Price Prediction System</h1>
+            <p class="subtitle">Estimate residential property prices using Multiple Linear Regression</p>
+        </header>
+
+        <main class="grid">
+            <section class="card">
+                <h2>Property Details</h2>
+                <form method="POST" action="/">
+                    <div class="form-group">
+                        <label for="area">Area (sq ft)</label>
+                        <input type="number" id="area" name="area" min="100" step="10" value="{{ form_data.area }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bedrooms">Bedrooms</label>
+                        <input type="number" id="bedrooms" name="bedrooms" min="1" max="20" step="1" value="{{ form_data.bedrooms }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Property Age (years)</label>
+                        <input type="number" id="age" name="age" min="0" max="100" step="1" value="{{ form_data.age }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <select id="location" name="location" required>
+                            {% for loc in locations %}
+                            <option value="{{ loc }}" {% if form_data.location == loc %}selected{% endif %}>{{ loc }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn">Estimate Price</button>
+                </form>
+
+                {% if error %}
+                <div class="alert error">{{ error }}</div>
+                {% endif %}
+
+                {% if prediction is not none %}
+                <div class="result-box">
+                    <span class="result-label">Estimated Price</span>
+                    <span class="result-value">INR {{ "{:,.2f}".format(prediction) }}</span>
+                    <span class="result-note">
+                        For {{ form_data.area }} sq ft, {{ form_data.bedrooms }} BHK, {{ form_data.age }} yrs old in {{ form_data.location }}
+                    </span>
+                </div>
+                {% endif %}
+            </section>
+
+            <section class="card">
+                <h2>Model Summary</h2>
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="label">Algorithm</span>
+                        <span class="value">Multiple Linear Regression</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Encoding</span>
+                        <span class="value">One-Hot Encoding (Location)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Feature Scaling</span>
+                        <span class="value">StandardScaler</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Train / Test Split</span>
+                        <span class="value">{{ metrics.train_samples }} / {{ metrics.test_samples }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Mean Absolute Error (MAE)</span>
+                        <span class="value">INR {{ "{:,.2f}".format(metrics.mae) }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">R-squared Score</span>
+                        <span class="value">{{ metrics.r2_score }}</span>
+                    </div>
+                </div>
+
+                <div class="sample-box">
+                    <h3>Exam Sample Query</h3>
+                    <p>
+                        <strong>1500 sq ft, 3 Bedrooms, 4 Years, Kolkata:</strong><br>
+                        Estimated Price: <strong>INR {{ "{:,.2f}".format(metrics.sample_prediction.predicted_price) }}</strong>
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
