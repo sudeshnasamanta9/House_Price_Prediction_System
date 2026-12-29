@@ -33,10 +33,9 @@ header h1 {
     font-size: 0.95rem;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 20px;
+.single-card {
+    max-width: 480px;
+    margin: 0 auto;
 }
 
 .card {

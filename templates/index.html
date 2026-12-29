@@ -13,7 +13,7 @@
             <p class="subtitle">Estimate residential property prices using Multiple Linear Regression</p>
         </header>
 
-        <main class="grid">
+        <main class="single-card">
             <section class="card">
                 <h2>Property Details</h2>
                 <form method="POST" action="/">
@@ -57,44 +57,6 @@
                     </span>
                 </div>
                 {% endif %}
-            </section>
-
-            <section class="card">
-                <h2>Model Summary</h2>
-                <div class="info-list">
-                    <div class="info-item">
-                        <span class="label">Algorithm</span>
-                        <span class="value">Multiple Linear Regression</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="label">Encoding</span>
-                        <span class="value">One-Hot Encoding (Location)</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="label">Feature Scaling</span>
-                        <span class="value">StandardScaler</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="label">Train / Test Split</span>
-                        <span class="value">{{ metrics.train_samples }} / {{ metrics.test_samples }}</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="label">Mean Absolute Error (MAE)</span>
-                        <span class="value">INR {{ "{:,.2f}".format(metrics.mae) }}</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="label">R-squared Score</span>
-                        <span class="value">{{ metrics.r2_score }}</span>
-                    </div>
-                </div>
-
-                <div class="sample-box">
-                    <h3>Exam Sample Query</h3>
-                    <p>
-                        <strong>1500 sq ft, 3 Bedrooms, 4 Years, Kolkata:</strong><br>
-                        Estimated Price: <strong>INR {{ "{:,.2f}".format(metrics.sample_prediction.predicted_price) }}</strong>
-                    </p>
-                </div>
             </section>
         </main>
     </div>
